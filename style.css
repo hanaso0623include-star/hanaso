@@ -1006,3 +1006,44 @@
 .a11y-btn{ background:#fff; color:#1c5f96; border:1px solid #fff; border-radius:8px; padding:5px 14px; font-size:14px; font-weight:700; cursor:pointer; }
 .a11y-btn[aria-pressed="true"]{ background:#0d3f6b; color:#fff; border-color:#0d3f6b; }
 .a11y-btn:hover{ background:#eaf2f9; }
+
+
+/* === REFRESH-2026 === */
+/* 信頼感×あたたかみ：全ページ共通のデザイン刷新（トークン＋主要パーツ上書き） */
+:root{
+  --bg:#faf5ec;            /* クリームの地色であたたかく */
+  --warm:#f4ecdc;          /* 交互セクションのやさしい色 */
+  --line:#e9e0cf;          /* カードの枠（あたたかいグレー） */
+  --radius:20px;           /* 丸みを増して親しみ */
+  --shadow:0 16px 38px rgba(70,48,24,0.10), 0 3px 10px rgba(0,0,0,0.04);
+}
+body{ background:var(--bg); }
+
+/* 交互セクションをクリームに */
+.section-alt{ background:var(--warm); }
+
+/* ヒーロー：あたたかいグラデーションへ */
+.hero{
+  background:
+    radial-gradient(1100px 440px at 86% -12%, rgba(200,98,10,0.10), transparent 60%),
+    radial-gradient(900px 480px at -8% 116%, rgba(28,95,150,0.10), transparent 58%),
+    linear-gradient(135deg,#fffdf8 0%, #fdeedd 46%, #e9f1fa 100%);
+  padding:56px 0 48px;
+}
+
+/* 見出しの下線をやや長く */
+section h2::after{ width:88px; height:5px; }
+
+/* カード類：枠をあたたかく・影をやわらかく */
+.card, .hero-card{ border:1px solid var(--line); }
+.badge{ border-color:#e3d9c6; background:#fffdf8; }
+
+/* ヘッダー：下にさりげない区切り線 */
+header{ border-bottom:1px solid var(--line); }
+
+/* ボタン：ホバーで少し浮く（押せる感） */
+.btn{ transition:background .15s, transform .08s, box-shadow .15s; }
+.btn:hover{ transform:translateY(-2px); }
+
+/* 電話番号ボタン：丸みをさらに強調 */
+.header-phone{ box-shadow:0 6px 14px rgba(28,95,150,0.28); }
