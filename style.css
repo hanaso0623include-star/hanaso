@@ -1047,3 +1047,16 @@ header{ border-bottom:1px solid var(--line); }
 
 /* 電話番号ボタン：丸みをさらに強調 */
 .header-phone{ box-shadow:0 6px 14px rgba(28,95,150,0.28); }
+
+
+/* 時間えらび（予約の希望時間） */
+.slotpick{ background:#fff; border:1px solid var(--line,#e9e0cf); border-radius:14px; padding:14px 16px; }
+.slotpick-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.slotpick input[type=date]{ font-size:18px; padding:8px 10px; border:2px solid #cfe0ef; border-radius:10px; }
+.slot-head{ font-weight:700; color:var(--main,#1c5f96); margin:10px 0 6px; }
+.slots{ display:flex; flex-wrap:wrap; gap:8px; }
+.slot{ background:#fff; border:2px solid #cfe0ef; color:#1f2933; border-radius:10px; padding:9px 13px; font-size:16px; font-weight:700; cursor:pointer; line-height:1.2; }
+.slot:hover{ background:#eef5fb; }
+.slot.active{ background:var(--main,#1c5f96); color:#fff; border-color:var(--main,#1c5f96); }
+.slot-break{ margin:12px 0; padding:9px 12px; background:#fbf6ec; border:1px dashed #e6c368; border-radius:10px; color:#6b5626; font-size:15px; text-align:center; }
+.slot-note{ color:var(--muted,#6a6459); font-size:14px; }

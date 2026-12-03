@@ -128,8 +128,24 @@
             </select>
           </div>
           <div class="form-field">
+            <label>ご希望の時間を選ぶ <span style="font-weight:400;color:var(--muted);font-size:15px;">（任意・15分の枠から選べます）</span></label>
+            <div class="slotpick">
+              <div class="slotpick-row">
+                <label for="f-date" style="font-weight:700;">ご希望日：</label>
+                <input id="f-date" type="date">
+                <span class="slot-note">土日が中心です</span>
+              </div>
+              <div class="slot-head">午前</div>
+              <div class="slots" id="slots-am"></div>
+              <div class="slot-break">🍚 12:00〜13:00 は休憩（お昼）のためお休みです</div>
+              <div class="slot-head">午後</div>
+              <div class="slots" id="slots-pm"></div>
+              <p class="slot-note" style="margin-top:10px;">※選ぶと下の「ご希望の曜日・時間帯」欄に入ります。空き状況を確認して確定のご連絡をします（この場で予約確定ではありません）。</p>
+            </div>
+          </div>
+          <div class="form-field">
             <label for="f-time">ご希望の曜日・時間帯</label>
-            <input id="f-time" name="time" type="text" placeholder="例：土曜の午前中">
+            <input id="f-time" name="time" type="text" placeholder="上で選ぶか、例：土曜の午前中">
           </div>
           <div class="form-field">
             <label for="f-message">ご質問・伝えておきたいこと</label>
@@ -143,6 +159,39 @@
       </div>
     </div>
   </section>
+
+<script>
+(function(){
+  var am=document.getElementById('slots-am'), pm=document.getElementById('slots-pm');
+  var fdate=document.getElementById('f-date'), ftime=document.getElementById('f-time');
+  if(!am||!pm||!ftime) return;
+  var DOW=['日','月','火','水','木','金','土'];
+  function pad(n){return (n<10?'0':'')+n;}
+  function setTime(label){
+    var d='';
+    if(fdate && fdate.value){ var p=fdate.value.split('-'); var dt=new Date(p[0], p[1]-1, p[2]); d=(dt.getMonth()+1)+'月'+dt.getDate()+'日('+DOW[dt.getDay()]+') '; }
+    ftime.value = d + label;
+  }
+  function mk(container, starts){
+    starts.forEach(function(min){
+      var em=min+15;
+      var label=pad(Math.floor(min/60))+':'+pad(min%60)+'〜'+pad(Math.floor(em/60))+':'+pad(em%60);
+      var b=document.createElement('button');
+      b.type='button'; b.className='slot'; b.textContent=label; b.setAttribute('data-label',label);
+      b.addEventListener('click',function(){
+        var all=document.getElementsByClassName('slot');
+        for(var i=0;i<all.length;i++) all[i].classList.remove('active');
+        b.classList.add('active'); setTime(label);
+      });
+      container.appendChild(b);
+    });
+  }
+  mk(am,[600,620,640,660,680,700]);                 // 午前 10:00〜11:40開始
+  var pmStarts=[]; for(var t=780;t<=1000;t+=20) pmStarts.push(t); // 午後 13:00〜16:40開始
+  mk(pm,pmStarts);
+  if(fdate) fdate.addEventListener('change',function(){ var a=document.querySelector('.slot.active'); if(a) setTime(a.getAttribute('data-label')); });
+})();
+</script>
 
 </main>
 
